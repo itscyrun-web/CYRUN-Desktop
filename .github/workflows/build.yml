@@ -1,0 +1,27 @@
+name: Build CYRUN Desktop
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build 3DS homebrew
+        run: |
+          echo "DEVKITPRO=$DEVKITPRO"
+          echo "DEVKITARM=$DEVKITARM"
+          make
+
+      - name: Upload Homebrew Launcher build
+        uses: actions/upload-artifact@v4
+        with:
+          name: CYRUN-Desktop-3DSX
+          path: CYRUN-Desktop.3dsx
+          if-no-files-found: error
