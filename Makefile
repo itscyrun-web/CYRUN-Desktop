@@ -18,7 +18,7 @@ CFLAGS := -g -Wall -Wextra -O2 -mword-relocations -ffunction-sections $(ARCH) -D
 CFLAGS += $(INCLUDE)
 CXXFLAGS := $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++11
 ASFLAGS := -g $(ARCH)
-LDFLAGS = -specs=3dsx.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
+LDFLAGS = -specs=3dsx.specs -g $(filter-out -mtp=soft,$(ARCH)) -Wl,-Map,$(notdir $*.map)
 LIBS := -lctru
 LIBDIRS := $(CTRULIB)
 
