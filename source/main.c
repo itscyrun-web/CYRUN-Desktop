@@ -66,7 +66,6 @@ static void showNotepad(void) {
         strncpy(noteText, input, sizeof(noteText) - 1);
         noteText[sizeof(noteText) - 1] = '\0';
     }
-    swkbdExit();
 }
 
 static void showCalculator(void) {
@@ -80,17 +79,14 @@ static void showCalculator(void) {
     printf("Enter first number with the keyboard.\n");
     swkbdInit(&keyboard, SWKBD_TYPE_NUMPAD, 2, 15);
     if (swkbdInputText(&keyboard, first, sizeof(first)) != SWKBD_BUTTON_CONFIRM) {
-        swkbdExit();
         currentApp = APP_DESKTOP;
         return;
     }
     printf("Enter second number.\n");
     if (swkbdInputText(&keyboard, second, sizeof(second)) != SWKBD_BUTTON_CONFIRM) {
-        swkbdExit();
         currentApp = APP_DESKTOP;
         return;
     }
-    swkbdExit();
     a = strtod(first, NULL);
     b = strtod(second, NULL);
     consoleSelect(&bottomScreen);
@@ -127,7 +123,6 @@ int main(void) {
     gfxInitDefault();
     consoleInit(GFX_TOP, &topScreen);
     consoleInit(GFX_BOTTOM, &bottomScreen);
-    hidSetRepeatParameters(20, 5);
 
     while (aptMainLoop()) {
         hidScanInput();
